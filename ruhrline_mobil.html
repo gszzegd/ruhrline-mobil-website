@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>RuhrLine Mobil – Mobil unterwegs im Ruhrgebiet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RuhrLine Mobil – Ihr zuverlässiger Partner für Busverkehr im Ruhrgebiet. Täglich im Einsatz, flexibel und zuverlässig.">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #0b1b3a;
+      background: #f5f7fb;
+    }
+    header {
+      background: linear-gradient(135deg, #0b5fb8, #27a3dd);
+      color: #fff;
+      padding: 20px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .logo span {
+      color: #7fe36a;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      padding: 60px 5% 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e3f6ff;
+      color: #0b5fb8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #35b46a;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+    .cta-btn:hover {
+      background: #2a9657;
+    }
+    .hero-image {
+      background: linear-gradient(135deg, #0b5fb8, #27a3dd);
+      border-radius: 18px;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding: 20px;
+    }
+    .hero-image h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    .bus-shape {
+      position: absolute;
+      right: -40px;
+      bottom: -20px;
+      width: 260px;
+      height: 140px;
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .bus-window {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      height: 40px;
+      background: linear-gradient(135deg, #1b3f7a, #4fa4e8);
+      border-radius: 18px;
+    }
+    .bus-line {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 30px;
+      height: 10px;
+      background: linear-gradient(90deg, #0b5fb8, #27a3dd, #7fe36a);
+      border-radius: 999px;
+    }
+    .bus-wheel {
+      position: absolute;
+      bottom: -10px;
+      width: 40px;
+      height: 40px;
+      background: #111827;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .bus-wheel.left { left: 40px; }
+    .bus-wheel.right { right: 40px; }
+
+    section {
+      padding: 40px 5%;
+    }
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .section-subtitle {
+      color: #4b5563;
+      margin-bottom: 30px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+    }
+    .feature-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e5f9ed;
+      color: #166534;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 30px;
+      align-items: flex-start;
+    }
+    .info-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+      font-size: 0.95rem;
+      color: #374151;
+    }
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .contact-list li {
+      margin-bottom: 8px;
+    }
+    .contact-list a {
+      color: #0b5fb8;
+      text-decoration: none;
+    }
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      background: #0b1b3a;
+      color: #9ca3af;
+      padding: 18px 5%;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a {
+      color: #e5e7eb;
+      text-decoration: none;
+      margin-left: 12px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    RuhrLine <span>Mobil</span>
+  </div>
+  <nav>
+    <a href="#angebot">Angebot</a>
+    <a href="#fahrplan">Fahrplan</a>
+    <a href="#tickets">Tickets</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="badge">Täglich im Ruhrgebiet unterwegs</div>
+      <h1>Mobil unterwegs im Ruhrgebiet.</h1>
+      <p>
+        RuhrLine Mobil bringt Sie zuverlässig zu Arbeit, Schule, Freizeit und zurück.
+        Moderne Busse, freundliches Personal und klare Verbindungen – damit Sie entspannt ankommen.
+      </p>
+      <p>
+        <strong>Täglich im Einsatz, flexibel &amp; zuverlässig.</strong><br>
+        Entdecken Sie unser Liniennetz und passende Tickets für Ihre Strecke.
+      </p>
+      <a href="#fahrplan" class="cta-btn">Fahrplan ansehen</a>
+    </div>
+    <div class="hero-image">
+      <h2>Ihr Bus. Ihre Linie.</h2>
+      <p>Komfortable Fahrzeuge, barrierearme Einstiege und klimafreundliche Mobilität im ganzen Ruhrgebiet.</p>
+      <div class="bus-shape">
+        <div class="bus-window"></div>
+        <div class="bus-line"></div>
+        <div class="bus-wheel left"></div>
+        <div class="bus-wheel right"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="angebot">
+    <h2 class="section-title">Unser Angebot</h2>
+    <p class="section-subtitle">
+      Ob tägliches Pendeln oder gelegentliche Fahrten – RuhrLine Mobil bietet passende Verbindungen im gesamten Ruhrgebiet.
+    </p>
+    <div class="features">
+      <div class="feature-card">
+        <span class="feature-tag">Linienverkehr</span>
+        <h3>Täglich im Einsatz</h3>
+        <p>
+          Dichte Taktung auf wichtigen Strecken, abgestimmte Umstiege und verlässliche Fahrzeiten
+          für Ihren Alltag.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag">Service</span>
+        <h3>Flexibel &amp; zuverlässig</h3>
+        <p>
+          Moderne Busse, Echtzeit-Informationen und kundenorientierter Service – damit Sie jederzeit den Überblick behalten.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag">Umwelt</span>
+        <h3>Nachhaltig unterwegs</h3>
+        <p>
+          Öffentlicher Nahverkehr entlastet Straßen und Umwelt. Mit RuhrLine Mobil leisten Sie einen Beitrag zum Klimaschutz.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fahrplan">
+    <h2 class="section-title">Fahrplan &amp; Liniennetz</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Fahrpläne online einsehen</strong>
+        <p>
+          Alle aktuellen Abfahrtszeiten und Linienverläufe finden Sie in unserem digitalen Fahrplan.
+          Wählen Sie einfach Ihre Start- und Zielhaltestelle.
+        </p>
+        <p>
+          <a href="#">Fahrplan als PDF herunterladen</a><br>
+          <a href="#">Interaktive Liniennetzkarte öffnen</a>
+        </p>
+      </div>
+      <div class="info-box">
+        <strong>Echtzeit-Informationen</strong>
+        <p>
+          Verspätungen, Baustellen oder Umleitungen – mit unseren Echtzeitdaten bleiben Sie immer informiert.
+        </p>
+        <p>
+          Nutzen Sie unsere App oder die Online-Auskunft, um Ihre Verbindung in Echtzeit zu prüfen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tickets">
+    <h2 class="section-title">Tickets &amp; Preise</h2>
+    <p class="section-subtitle">
+      Vom Einzelticket bis zum Abo – wählen Sie das Ticket, das zu Ihrem Alltag passt.
+    </p>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Einzeltickets</h3>
+        <p>
+          Ideal für gelegentliche Fahrten. Erhältlich direkt im Bus, an Automaten oder digital über unsere Partner-Apps.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>Monats- &amp; Abotickets</h3>
+        <p>
+          Für Pendlerinnen und Pendler: unbegrenzt fahren im gewählten Geltungsbereich – bequem per Lastschrift.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>Schüler &amp; Azubis</h3>
+        <p>
+          Vergünstigte Angebote für junge Fahrgäste – sprechen Sie uns an oder informieren Sie sich online.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2 class="section-title">Kontakt &amp; Service</h2>
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Kundenservice RuhrLine Mobil</strong>
+        <ul class="contact-list">
+          <li><strong>Telefon:</strong> <a href="tel:+49234XXXXXXX">+49 (0)234 / XX XX XX</a></li>
+          <li><strong>E-Mail:</strong> <a href="mailto:info@ruhrline-mobil.de">info@ruhrline-mobil.de</a></li>
+          <li><strong>Web:</strong> <a href="https://www.ruhrline-mobil.de">www.ruhrline-mobil.de</a></li>
+        </ul>
+        <p>
+          Unsere Servicezeiten: Montag bis Freitag, 8:00–18:00 Uhr.<br>
+          Für Fundbüro, Beschwerden oder Lob nutzen Sie bitte unser Online-Formular.
+        </p>
+      </div>
+      <div class="info-box">
+        <strong>Hinweis</strong>
+        <p>
+          Diese Seite ist ein Beispiel-Layout für die Webpräsenz von RuhrLine Mobil.
+          Inhalte wie Fahrpläne, Preise und Kontaktdaten können individuell angepasst werden.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© RuhrLine Mobil – Mobil unterwegs im Ruhrgebiet.</div>
+  <div>
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+  </div>
+</footer>
+
+</body>
+</html>
